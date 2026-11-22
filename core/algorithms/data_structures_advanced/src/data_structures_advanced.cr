@@ -167,7 +167,17 @@ module DataStructuresAdvanced
     def has_edge(u : Int32, v : Int32) : Bool
       u_vertex = find_vertex(u)
       return false unless u_vertex
-      u_vertex.neighbors.includes?(v)
+      has_neighbor(u_vertex.neighbors, v)
+    end
+
+    # Manual lookup: the adjacency is scanned element by element.
+    private def has_neighbor(neighbors : Array(Int32), label : Int32) : Bool
+      index = 0
+      while index < neighbors.size
+        return true if neighbors[index] == label
+        index += 1
+      end
+      false
     end
 
     def get_neighbors(u : Int32) : Array(Int32)?
