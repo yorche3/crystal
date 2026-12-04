@@ -11,6 +11,7 @@ Implementación de la fase [Algorithms Pure](https://yorche3.github.io/programmi
 | [`naive_sort/`](naive_sort/) | ✅ | **Ordenamiento elemental** ($O(n^2)$): `selection_sort`, `bubble_sort`, `insertion_sort`. / **Elementary sorting** ($O(n^2)$): `selection_sort`, `bubble_sort`, `insertion_sort`. |
 | [`data_structures_basics/`](data_structures_basics/) | ✅ | **Estructuras de datos básicas**: `Node`, `LinkedList`, `Stack`, `Queue`. / **Basic data structures**: `Node`, `LinkedList`, `Stack`, `Queue`. |
 | [`data_structures_advanced/`](data_structures_advanced/) | ✅ | **Estructuras de datos avanzadas**: `TreeNode`, `BinaryTree`, `GraphNode`, `Graph`. / **Advanced data structures**: `TreeNode`, `BinaryTree`, `GraphNode`, `Graph`. |
+| [`efficient_sort/`](efficient_sort/) | ✅ | **Ordenamiento eficiente** ($O(n \log n)$): `quick_sort`, `merge_sort`, `heap_sort`, `red_black_tree_sort`. / **Efficient sorting** ($O(n \log n)$): `quick_sort`, `merge_sort`, `heap_sort`, `red_black_tree_sort`. |
 
 ---
 
@@ -29,6 +30,10 @@ crystal spec
 
 # data_structures_advanced
 cd crystal/core/algorithms/data_structures_advanced
+crystal spec
+
+# efficient_sort
+cd crystal/core/algorithms/efficient_sort
 crystal spec
 ```
 
