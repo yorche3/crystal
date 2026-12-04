@@ -43,8 +43,11 @@ end
 private def check_node(case_name : String, node : EfficientSort::RedBlackNode?, low : Int32?, high : Int32?) : {Int32, Int32}
   return {1, 0} if node.nil?
   key = node.key
-  (low.nil? || key >= low).should be_true, "#{case_name} should respect lower ancestor bound"
-  (high.nil? || key <= high).should be_true, "#{case_name} should respect upper ancestor bound"
+  # Cada clave es unica (los duplicados comparten nodo via count), asi que las
+  # cotas de los ancestros se comparan en estricto: un hijo con la misma clave
+  # del padre seria un error.
+  (low.nil? || key > low).should be_true, "#{case_name} should respect strict lower ancestor bound"
+  (high.nil? || key < high).should be_true, "#{case_name} should respect strict upper ancestor bound"
   (node.count > 0).should be_true, "#{case_name} should keep positive counts"
   if node.color.red?
     [node.left, node.right].each do |child|
@@ -98,7 +101,7 @@ describe EfficientSort do
   end
 
   describe "heap invariants" do
-    [[12, 11, 13, 5, 6, 7], [3, 1, 2], [4, 2, 1, 3], [9, 8, 7, 6, 5, 4, 3], [1], [4, 10, 3, 5, 1, 4]].each do |standard_input|
+    [[] of Int32, [1], [12, 11, 13, 5, 6, 7], [3, 1, 2], [4, 2, 1, 3], [9, 8, 7, 6, 5, 4, 3], [4, 10, 3, 5, 1, 4]].each do |standard_input|
       it "holds after build and each extraction for #{standard_input}" do
         n = standard_input.size
         heap = EfficientSort.heap_build(standard_input.dup)
@@ -120,6 +123,21 @@ describe EfficientSort do
         end
         assert_expected("extraction #{standard_input} final order", heap, standard_input.sort)
       end
+    end
+  end
+
+  describe "heap steps reject invalid arguments" do
+    it "returns nil and leaves the sequence untouched" do
+      arr = [3, 1, 2]
+      snapshot = arr.dup
+      EfficientSort.sift_down(arr, 0, 0).should be_nil
+      arr.should eq snapshot
+      EfficientSort.sift_down(arr, 4, 0).should be_nil
+      arr.should eq snapshot
+      EfficientSort.sift_down(arr, 3, 3).should be_nil
+      EfficientSort.sift_down(arr, 3, -1).should be_nil
+      EfficientSort.sift_down(arr, -1, 0).should be_nil
+      arr.should eq snapshot
     end
   end
 
